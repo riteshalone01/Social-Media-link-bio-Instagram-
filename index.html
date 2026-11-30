@@ -2,79 +2,202 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ritesh Alone | Links</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cloudflare.com">
 </head>
-<body>
+<body data-theme="cyan">
     
-    <div class="circuit-background"></div>
-    <div class="ambient-glow"></div>
+    <!-- Lightweight Mobile Circuit Glow Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
 
-    <main class="profile-card">
-        <button class="share-btn" onclick="copyProfileLink()" title="Copy Profile Link" aria-label="Copy Profile Link">
-            <i class="fas fa-share-nodes" id="share-icon"></i>
-            <span id="share-text">Share</span>
-        </button>
+    <main class="ig-card">
+        <!-- Top Utility Bar -->
+        <header class="top-bar">
+            <div class="live-badge">
+                <span class="dot"></span>
+                <span>ONLINE</span>
+            </div>
 
-        <div class="avatar-ring">
-            <img src="IMG_20261201_02061137.jpeg" alt="Ritesh Alone" class="profile-pic">
+            <div class="top-actions">
+                <!-- Theme Switcher Dots -->
+                <div class="theme-pills" aria-label="Theme Switcher">
+                    <button class="t-dot cyan active" onclick="setTheme('cyan', this)" aria-label="Cyan"></button>
+                    <button class="t-dot emerald" onclick="setTheme('emerald', this)" aria-label="Emerald"></button>
+                    <button class="t-dot purple" onclick="setTheme('purple', this)" aria-label="Purple"></button>
+                </div>
+
+                <button class="circle-btn" onclick="toggleQR()" aria-label="Show QR Code">
+                    <i class="fas fa-qrcode"></i>
+                </button>
+                <button class="circle-btn" onclick="copyLink()" aria-label="Copy Bio Link">
+                    <i class="fas fa-link" id="copy-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Profile Header -->
+        <section class="profile-hero">
+            <div class="avatar-wrap">
+                <div class="spin-border"></div>
+                <img src="IMG_20261201_02061137.jpeg" alt="Ritesh Alone" class="avatar">
+                <span class="verified-tag" title="Verified Builder"><i class="fas fa-bolt"></i></span>
+            </div>
+
+            <h1>Ritesh Alone</h1>
+
+            <!-- Custom Bio Box -->
+            <div class="bio-box">
+                <p class="bio-role">Electronics and Telecommunication Engineering ⚡ | Java Fullstack 💻</p>
+                <p class="bio-motto">Circuits • Code • Innovation</p>
+                <p class="bio-cta">Check out my links 👇</p>
+            </div>
+        </section>
+
+        <!-- Segmented Control -->
+        <div class="segment-control">
+            <div class="segment-slider" id="seg-slider"></div>
+            <button class="seg-btn active" onclick="switchView('links', 0, this)">Socials</button>
+            <button class="seg-btn" onclick="switchView('projects', 1, this)">Projects</button>
         </div>
-        
-        <h1>Ritesh Alone</h1>
-        
-        <div class="role-container">
-            <p class="role-primary">❖ Electronics & Telecommunication Engineer ❖</p>
-            <span class="role-badge"><i class="fas fa-code"></i> Java Fullstack Developer</span>
-        </div>
 
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/ritesh-alone-a98218317/" target="_blank" rel="noopener noreferrer" class="link-btn linkedin">
-                <i class="fab fa-linkedin-in"></i>
-                <span>LinkedIn</span>
-                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
-            </a>
-            <a href="https://github.com/riteshalone01" target="_blank" rel="noopener noreferrer" class="link-btn github">
-                <i class="fab fa-github"></i>
-                <span>GitHub</span>
-                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
-            </a>
-            <a href="https://www.instagram.com/ritesh_alone_04/" target="_blank" rel="noopener noreferrer" class="link-btn instagram">
-                <i class="fab fa-instagram"></i>
-                <span>Instagram</span>
-                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
-            </a>
-            <a href="https://x.com/RiteshAlone_" target="_blank" rel="noopener noreferrer" class="link-btn twitter">
-                <i class="fa-brands fa-x-twitter"></i>
-                <span>X (Twitter)</span>
-                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
-            </a>
-            <a href="https://www.facebook.com/ritesh.alon.913597" target="_blank" rel="noopener noreferrer" class="link-btn facebook">
-                <i class="fab fa-facebook-f"></i>
-                <span>Facebook</span>
-                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
-            </a>
-        </div>
+        <!-- VIEW 1: Social Links -->
+        <section id="view-links" class="view-pane active">
+            <div class="links-stack">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-tile linkedin">
+                    <div class="tile-left">
+                        <span class="s-icon"><i class="fab fa-linkedin-in"></i></span>
+                        <div class="s-text">
+                            <strong>LinkedIn</strong>
+                            <small>Connect professionally • 2K+</small>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right chevron"></i>
+                </a>
 
-        <footer class="card-footer">
-            <span class="status-dot"></span> Open to Tech & Engineering Collaborations
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-tile github">
+                    <div class="tile-left">
+                        <span class="s-icon"><i class="fab fa-github"></i></span>
+                        <div class="s-text">
+                            <strong>GitHub</strong>
+                            <small>@riteshalone01 • Code & Projects</small>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right chevron"></i>
+                </a>
+
+                <div class="mini-grid">
+                    <a href="https://x.com_" target="_blank" rel="noopener noreferrer" class="mini-tile twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                        <span>X / Twitter</span>
+                    </a>
+
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="mini-tile facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+
+                <button onclick="copyLink()" class="share-banner">
+                    <i class="fas fa-share-nodes"></i> Share My Bio Link
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 2: Featured Projects -->
+        <section id="view-projects" class="view-pane">
+            <div class="projects-stack">
+                <a href="https://github.com/hospital-telemetry-matrix" target="_blank" rel="noopener noreferrer" class="proj-tile">
+                    <div class="proj-head">
+                        <span><i class="fas fa-heart-pulse"></i> Hospital Telemetry Matrix</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p>Real-time patient vitals & telemetry monitoring system built in Python.</p>
+                </a>
+
+                <a href="https://github.com/ERP-Module-Interface" target="_blank" rel="noopener noreferrer" class="proj-tile">
+                    <div class="proj-head">
+                        <span><i class="fas fa-layer-group"></i> ERP Module Interface</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <p>Enterprise workflow & resource management web interface.</p>
+                </a>
+
+                <a href="https://github.com?tab=repositories" target="_blank" rel="noopener noreferrer" class="repo-more">
+                    Explore All GitHub Repositories <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom IG Handle Bar -->
+        <footer class="ig-footer">
+            <span>@ritesh_alone_04</span>
         </footer>
+
+        <!-- Floating Toast -->
+        <div id="toast" class="toast">Link copied! Ready to paste</div>
     </main>
 
+    <!-- QR Pop-up Modal -->
+    <div id="qr-modal" class="qr-overlay" onclick="toggleQR()">
+        <div class="qr-card" onclick="event.stopPropagation()">
+            <button class="qr-close" onclick="toggleQR()"><i class="fas fa-xmark"></i></button>
+            <p class="qr-label">SCAN TO OPEN</p>
+            <h3>Ritesh Alone</h3>
+            <div class="qr-img-box">
+                <img src="https://qrserver.com" alt="QR Code">
+            </div>
+            <span class="qr-url">riteshalone01.github.io</span>
+        </div>
+    </div>
+
     <script>
-        function copyProfileLink() {
-            const url = "https://riteshalone01.github.io/Social-Media-link-bio-Instagram-/";
-            navigator.clipboard.writeText(url).then(() => {
-                const icon = document.getElementById("share-icon");
-                const text = document.getElementById("share-text");
-                icon.className = "fas fa-check";
-                text.textContent = "Copied!";
-                setTimeout(() => {
-                    icon.className = "fas fa-share-nodes";
-                    text.textContent = "Share";
-                }, 2000);
-            });
+        // Smooth Sliding Tab Switcher
+        function switchView(view, index, btn) {
+            document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("seg-slider").style.transform = `translateX(${index * 100}%)`;
+            document.getElementById("view-" + view).classList.add("active");
+        }
+
+        // Theme Switcher
+        function setTheme(theme, el) {
+            document.body.setAttribute("data-theme", theme);
+            document.querySelectorAll(".t-dot").forEach(d => d.classList.remove("active"));
+            el.classList.add("active");
+        }
+
+        // Instagram In-App Safe Copy Link
+        function copyLink() {
+            const url = "https://github.io";
+            const toast = document.getElementById("toast");
+            const icon = document.getElementById("copy-icon");
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url);
+            } else {
+                const input = document.createElement("input");
+                input.value = url;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand("copy");
+                document.body.removeChild(input);
+            }
+
+            icon.className = "fas fa-check";
+            toast.classList.add("show");
+            setTimeout(() => {
+                icon.className = "fas fa-link";
+                toast.classList.remove("show");
+            }, 2200);
+        }
+
+        // QR Toggle
+        function toggleQR() {
+            document.getElementById("qr-modal").classList.toggle("open");
         }
     </script>
 </body>
