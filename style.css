@@ -1,102 +1,231 @@
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #050505;
-    overflow: hidden;
+    background-color: #06080d;
+    color: #f8fafc;
+    overflow-x: hidden;
+    padding: 24px 16px;
 }
- /* RENAME */
-  h5 {
-    font-size: clamp(0.9rem, 3.5vw, 1.1rem); /* Bumps the size back up so it's easily readable */
-    text-align: center;
-    color: #000000; 
-    line-height: 1.3; /* Keeps the two lines close together */
-    margin: 6px 0;
-} 
 
-
-/* Circuit Background Effect */
+/* Circuit Grid Background */
 .circuit-background {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: linear-gradient(#1a1a1a 1px, transparent 1px),
-                      linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
-    background-size: 30px 30px;
-    z-index: -1;
+    position: fixed;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(0, 195, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 195, 255, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    z-index: -2;
 }
 
-/* Profile Card Styling */
+/* Ambient Cyan Glow */
+.ambient-glow {
+    position: fixed;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(0, 195, 255, 0.16) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Profile Card */
 .profile-card {
-    background: white;
-    border-radius: 20px;
-    padding: 40px;
+    position: relative;
+    background: rgba(15, 20, 30, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 195, 255, 0.25);
+    border-radius: 24px;
+    padding: 42px 26px 28px;
     text-align: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    width: 350px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    width: 100%;
+    max-width: 390px;
+    animation: cardFadeIn 0.6s ease-out;
+}
+
+/* Top-Right Share Button */
+.share-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+    background: rgba(0, 195, 255, 0.15);
+    border-color: #00c3ff;
+    color: #ffffff;
+}
+
+/* Profile Picture */
+.avatar-ring {
+    display: inline-block;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00c3ff, #0066ff);
+    box-shadow: 0 0 22px rgba(0, 195, 255, 0.35);
+    margin-bottom: 16px;
 }
 
 .profile-pic {
-    width: 120px;
-    height: 120px;
+    display: block;
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #00c3ff;
-    margin-bottom: 20px;
+    border: 3px solid #0f141e;
 }
 
+/* Name & Titles */
 h1 {
-    margin: 0;
     font-size: 26px;
-    color: #333;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    margin-bottom: 10px;
 }
 
-.subtitle {
-    color: #555;
-    margin-top: 10px;
-    margin-bottom: 30px;
-    font-size: 14px;
-    line-height: 1.5;
+.role-container {
+    margin-bottom: 26px;
 }
 
-/* Social Links Buttons */
+.role-primary {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #00c3ff;
+    margin-bottom: 10px;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+/* Social Links */
 .social-links {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
 .link-btn {
+    position: relative;
+    overflow: hidden;
     text-decoration: none;
-    color: white;
-    padding: 12px;
-    border-radius: 10px;
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-weight: bold;
-    transition: transform 0.2s, box-shadow 0.2s;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    opacity: 0;
+    animation: slideIn 0.45s ease-out forwards;
+}
+
+.link-btn:nth-child(1) { animation-delay: 0.1s; }
+.link-btn:nth-child(2) { animation-delay: 0.18s; }
+.link-btn:nth-child(3) { animation-delay: 0.26s; }
+.link-btn:nth-child(4) { animation-delay: 0.34s; }
+.link-btn:nth-child(5) { animation-delay: 0.42s; }
+
+.link-btn i:first-child {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.external-icon {
+    font-size: 12px;
+    opacity: 0.65;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .link-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
-/* Button Colors */
-.instagram { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
-.linkedin { background: #0077B5; }
-.twitter { background: #1DA1F2; }
-.github { background: #333; }
-.facebook { background: #1877F2; }
-/* ... existing CSS ... */
+.link-btn:hover .external-icon {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
 
-.github { background: #333; }
-/* ADDED: Facebook Button Styling */
+/* Brand Colors */
+.linkedin { background: #0077B5; }
+.linkedin:hover { box-shadow: 0 6px 18px rgba(0, 119, 181, 0.45); }
+
+.github { background: #24292e; border: 1px solid rgba(255, 255, 255, 0.14); }
+.github:hover { box-shadow: 0 6px 18px rgba(255, 255, 255, 0.15); }
+
+.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.instagram:hover { box-shadow: 0 6px 18px rgba(220, 39, 67, 0.45); }
+
+.twitter { background: #14171a; border: 1px solid rgba(255, 255, 255, 0.14); }
+.twitter:hover { box-shadow: 0 6px 18px rgba(255, 255, 255, 0.15); }
+
 .facebook { background: #1877F2; }
+.facebook:hover { box-shadow: 0 6px 18px rgba(24, 119, 242, 0.45); }
+
+/* Footer Status */
+.card-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+}
+
+/* Keyframes */
+@keyframes cardFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
