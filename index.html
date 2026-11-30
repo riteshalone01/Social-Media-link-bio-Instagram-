@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ritesh Alone | Links</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body data-theme="cyan">
     
-    <!-- Lightweight Mobile Circuit Glow Background -->
     <div class="bg-grid"></div>
     <div class="bg-glow"></div>
 
@@ -22,7 +21,6 @@
             </div>
 
             <div class="top-actions">
-                <!-- Theme Switcher Dots -->
                 <div class="theme-pills" aria-label="Theme Switcher">
                     <button class="t-dot cyan active" onclick="setTheme('cyan', this)" aria-label="Cyan"></button>
                     <button class="t-dot emerald" onclick="setTheme('emerald', this)" aria-label="Emerald"></button>
@@ -43,12 +41,11 @@
             <div class="avatar-wrap">
                 <div class="spin-border"></div>
                 <img src="IMG_20261201_02061137.jpeg" alt="Ritesh Alone" class="avatar">
-                <span class="verified-tag" title="Verified Builder"><i class="fas fa-bolt"></i></span>
+                <span class="verified-tag"><i class="fas fa-bolt"></i></span>
             </div>
 
             <h1>Ritesh Alone</h1>
 
-            <!-- Custom Bio Box -->
             <div class="bio-box">
                 <p class="bio-role">Electronics and Telecommunication Engineering ⚡ | Java Fullstack 💻</p>
                 <p class="bio-motto">Circuits • Code • Innovation</p>
@@ -83,6 +80,17 @@
                         <div class="s-text">
                             <strong>GitHub</strong>
                             <small>@riteshalone01 • Code & Projects</small>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right chevron"></i>
+                </a>
+
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-tile instagram">
+                    <div class="tile-left">
+                        <span class="s-icon"><i class="fab fa-instagram"></i></span>
+                        <div class="s-text">
+                            <strong>Instagram</strong>
+                            <small>@ritesh_alone_04 • Follow</small>
                         </div>
                     </div>
                     <i class="fas fa-chevron-right chevron"></i>
@@ -131,12 +139,10 @@
             </div>
         </section>
 
-        <!-- Bottom IG Handle Bar -->
         <footer class="ig-footer">
             <span>@ritesh_alone_04</span>
         </footer>
 
-        <!-- Floating Toast -->
         <div id="toast" class="toast">Link copied! Ready to paste</div>
     </main>
 
@@ -154,7 +160,6 @@
     </div>
 
     <script>
-        // Smooth Sliding Tab Switcher
         function switchView(view, index, btn) {
             document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
             document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
@@ -163,14 +168,12 @@
             document.getElementById("view-" + view).classList.add("active");
         }
 
-        // Theme Switcher
         function setTheme(theme, el) {
             document.body.setAttribute("data-theme", theme);
             document.querySelectorAll(".t-dot").forEach(d => d.classList.remove("active"));
             el.classList.add("active");
         }
 
-        // Instagram In-App Safe Copy Link
         function copyLink() {
             const url = "https://github.io";
             const toast = document.getElementById("toast");
@@ -195,7 +198,6 @@
             }, 2200);
         }
 
-        // QR Toggle
         function toggleQR() {
             document.getElementById("qr-modal").classList.toggle("open");
         }
