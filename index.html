@@ -3,41 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ritesh Alone</title>
+    <title>Ritesh Alone | Links</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body>
     
     <div class="circuit-background"></div>
+    <div class="ambient-glow"></div>
 
-    <div class="profile-card">
-        <img src="IMG_20261201_02061137.jpeg" alt="Profile Picture" class="profile-pic">
+    <main class="profile-card">
+        <button class="share-btn" onclick="copyProfileLink()" title="Copy Profile Link" aria-label="Copy Profile Link">
+            <i class="fas fa-share-nodes" id="share-icon"></i>
+            <span id="share-text">Share</span>
+        </button>
+
+        <div class="avatar-ring">
+            <img src="IMG_20261201_02061137.jpeg" alt="Ritesh Alone" class="profile-pic">
+        </div>
         
         <h1>Ritesh Alone</h1>
-        <!-- <p class="subtitle">|| Digital Creator ||</p> -->
-        <h4>❖ Electronics & Telecommunication ❖<br>❖ Engineer ❖</h4>
-        <h4>❖ Java Fullstack Developer ❖</h4>
-
-
+        
+        <div class="role-container">
+            <p class="role-primary">❖ Electronics & Telecommunication Engineer ❖</p>
+            <span class="role-badge"><i class="fas fa-code"></i> Java Fullstack Developer</span>
+        </div>
 
         <div class="social-links">
-            <a href="https://www.instagram.com/ritesh_alone_04/" target="_blank" class="link-btn instagram">
-                <i class="fab fa-instagram"></i> Instagram
+            <a href="https://www.linkedin.com/in/ritesh-alone-a98218317/" target="_blank" rel="noopener noreferrer" class="link-btn linkedin">
+                <i class="fab fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
             </a>
-            <a href="https://www.linkedin.com/in/ritesh-alone-a98218317/" target="_blank" class="link-btn linkedin">
-                <i class="fab fa-linkedin-in"></i> LinkedIn
+            <a href="https://github.com/riteshalone01" target="_blank" rel="noopener noreferrer" class="link-btn github">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
             </a>
-            <a href="https://x.com/RiteshAlone_" target="_blank" class="link-btn twitter">
-                <i class="fab fa-twitter"></i> Twitter
+            <a href="https://www.instagram.com/ritesh_alone_04/" target="_blank" rel="noopener noreferrer" class="link-btn instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
             </a>
-            <a href="https://github.com/riteshalone01" target="_blank" class="link-btn github">
-                <i class="fab fa-github"></i> Github
+            <a href="https://x.com/RiteshAlone_" target="_blank" rel="noopener noreferrer" class="link-btn twitter">
+                <i class="fa-brands fa-x-twitter"></i>
+                <span>X (Twitter)</span>
+                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
             </a>
-            <a href="https://www.facebook.com/ritesh.alon.913597" target="_blank" class="link-btn facebook">
-                <i class="fab fa-facebook-f"></i> Facebook
+            <a href="https://www.facebook.com/ritesh.alon.913597" target="_blank" rel="noopener noreferrer" class="link-btn facebook">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+                <i class="fas fa-arrow-up-right-from-square external-icon"></i>
             </a>
         </div>
-    </div>
+
+        <footer class="card-footer">
+            <span class="status-dot"></span> Open to Tech & Engineering Collaborations
+        </footer>
+    </main>
+
+    <script>
+        function copyProfileLink() {
+            const url = "https://riteshalone01.github.io/Social-Media-link-bio-Instagram-/";
+            navigator.clipboard.writeText(url).then(() => {
+                const icon = document.getElementById("share-icon");
+                const text = document.getElementById("share-text");
+                icon.className = "fas fa-check";
+                text.textContent = "Copied!";
+                setTimeout(() => {
+                    icon.className = "fas fa-share-nodes";
+                    text.textContent = "Share";
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
