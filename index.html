@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Ritesh Alone | Links</title>
+    <title>Ritesh Alone | Links & Live Projects</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cloudflare.com">
 </head>
@@ -13,11 +13,14 @@
     <div class="bg-glow"></div>
 
     <main class="ig-card">
-        <!-- Top Utility Bar -->
+        <!-- Top Bar with Custom Brand Logo -->
         <header class="top-bar">
-            <div class="live-badge">
-                <span class="dot"></span>
-                <span>ONLINE</span>
+            <div class="brand-logo" title="Ritesh Alone">
+                <div class="logo-emblem">
+                    <i class="fas fa-microchip"></i>
+                    <span>RA</span>
+                </div>
+                <span class="live-dot" title="Online"></span>
             </div>
 
             <div class="top-actions">
@@ -36,7 +39,7 @@
             </div>
         </header>
 
-        <!-- Profile Header -->
+        <!-- Profile Hero -->
         <section class="profile-hero">
             <div class="avatar-wrap">
                 <div class="spin-border"></div>
@@ -57,10 +60,12 @@
         <div class="segment-control">
             <div class="segment-slider" id="seg-slider"></div>
             <button class="seg-btn active" onclick="switchView('links', 0, this)">Socials</button>
-            <button class="seg-btn" onclick="switchView('projects', 1, this)">Projects</button>
+            <button class="seg-btn" onclick="switchView('projects', 1, this)">
+                Projects <span class="live-pill" id="repo-badge">6</span>
+            </button>
         </div>
 
-        <!-- VIEW 1: Social Links -->
+        <!-- VIEW 1: All Exact Social Media Handles & URLs -->
         <section id="view-links" class="view-pane active">
             <div class="links-stack">
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-tile linkedin">
@@ -68,10 +73,10 @@
                         <span class="s-icon"><i class="fab fa-linkedin-in"></i></span>
                         <div class="s-text">
                             <strong>LinkedIn</strong>
-                            <small>Connect professionally • 2K+</small>
+                            <small>in/ritesh-alone-a98218317</small>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right chevron"></i>
+                    <i class="fas fa-arrow-up-right-from-square ext-icon"></i>
                 </a>
 
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-tile github">
@@ -79,10 +84,10 @@
                         <span class="s-icon"><i class="fab fa-github"></i></span>
                         <div class="s-text">
                             <strong>GitHub</strong>
-                            <small>@riteshalone01 • Code & Projects</small>
+                            <small>@riteshalone01</small>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right chevron"></i>
+                    <i class="fas fa-arrow-up-right-from-square ext-icon"></i>
                 </a>
 
                 <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-tile instagram">
@@ -90,57 +95,47 @@
                         <span class="s-icon"><i class="fab fa-instagram"></i></span>
                         <div class="s-text">
                             <strong>Instagram</strong>
-                            <small>@ritesh_alone_04 • Follow</small>
+                            <small>@ritesh_alone_04</small>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right chevron"></i>
+                    <i class="fas fa-arrow-up-right-from-square ext-icon"></i>
                 </a>
 
-                <div class="mini-grid">
-                    <a href="https://x.com_" target="_blank" rel="noopener noreferrer" class="mini-tile twitter">
-                        <i class="fa-brands fa-x-twitter"></i>
-                        <span>X / Twitter</span>
-                    </a>
+                <a href="https://x.com_" target="_blank" rel="noopener noreferrer" class="social-tile twitter">
+                    <div class="tile-left">
+                        <span class="s-icon"><i class="fa-brands fa-x-twitter"></i></span>
+                        <div class="s-text">
+                            <strong>X (Twitter)</strong>
+                            <small>@RiteshAlone_</small>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-up-right-from-square ext-icon"></i>
+                </a>
 
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="mini-tile facebook">
-                        <i class="fab fa-facebook-f"></i>
-                        <span>Facebook</span>
-                    </a>
-                </div>
-
-                <button onclick="copyLink()" class="share-banner">
-                    <i class="fas fa-share-nodes"></i> Share My Bio Link
-                </button>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-tile facebook">
+                    <div class="tile-left">
+                        <span class="s-icon"><i class="fab fa-facebook-f"></i></span>
+                        <div class="s-text">
+                            <strong>Facebook</strong>
+                            <small>ritesh.alon.913597</small>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-up-right-from-square ext-icon"></i>
+                </a>
             </div>
         </section>
 
-        <!-- VIEW 2: Featured Projects -->
+        <!-- VIEW 2: Real-Time Scrollable GitHub Projects -->
         <section id="view-projects" class="view-pane">
-            <div class="projects-stack">
-                <a href="https://github.com/hospital-telemetry-matrix" target="_blank" rel="noopener noreferrer" class="proj-tile">
-                    <div class="proj-head">
-                        <span><i class="fas fa-heart-pulse"></i> Hospital Telemetry Matrix</span>
-                        <i class="fas fa-arrow-up-right-from-square"></i>
-                    </div>
-                    <p>Real-time patient vitals & telemetry monitoring system built in Python.</p>
-                </a>
-
-                <a href="https://github.com/ERP-Module-Interface" target="_blank" rel="noopener noreferrer" class="proj-tile">
-                    <div class="proj-head">
-                        <span><i class="fas fa-layer-group"></i> ERP Module Interface</span>
-                        <i class="fas fa-arrow-up-right-from-square"></i>
-                    </div>
-                    <p>Enterprise workflow & resource management web interface.</p>
-                </a>
-
-                <a href="https://github.com?tab=repositories" target="_blank" rel="noopener noreferrer" class="repo-more">
-                    Explore All GitHub Repositories <i class="fas fa-arrow-right"></i>
-                </a>
+            <div class="projects-scroll-box" id="live-projects">
+                <div class="loading-state">
+                    <i class="fas fa-circle-notch fa-spin"></i> Syncing real-time repos...
+                </div>
             </div>
         </section>
 
         <footer class="ig-footer">
-            <span>@ritesh_alone_04</span>
+            <span><i class="fas fa-code"></i> Built by Ritesh Alone</span>
         </footer>
 
         <div id="toast" class="toast">Link copied! Ready to paste</div>
@@ -160,47 +155,62 @@
     </div>
 
     <script>
-        function switchView(view, index, btn) {
-            document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-            document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
-            btn.classList.add("active");
-            document.getElementById("seg-slider").style.transform = `translateX(${index * 100}%)`;
-            document.getElementById("view-" + view).classList.add("active");
-        }
-
-        function setTheme(theme, el) {
-            document.body.setAttribute("data-theme", theme);
-            document.querySelectorAll(".t-dot").forEach(d => d.classList.remove("active"));
-            el.classList.add("active");
-        }
-
-        function copyLink() {
-            const url = "https://github.io";
-            const toast = document.getElementById("toast");
-            const icon = document.getElementById("copy-icon");
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(url);
-            } else {
-                const input = document.createElement("input");
-                input.value = url;
-                document.body.appendChild(input);
-                input.select();
-                document.execCommand("copy");
-                document.body.removeChild(input);
+        const fallbackRepos = [
+            {
+                name: "hospital-telemetry-matrix",
+                html_url: "https://github.com/hospital-telemetry-matrix",
+                language: "Python",
+                description: "Real-time patient telemetry & biomedical sensor data monitoring matrix.",
+                stargazers_count: 0,
+                updated_at: "2026-11-30"
+            },
+            {
+                name: "ERP-Module-Interface",
+                html_url: "https://github.com/ERP-Module-Interface",
+                language: "HTML",
+                description: "Responsive enterprise resource planning interface and workflow UI.",
+                stargazers_count: 0,
+                updated_at: "2026-11-28"
+            },
+            {
+                name: "RiteshAloneWeb",
+                html_url: "https://github.com/RiteshAloneWeb",
+                language: "HTML",
+                description: "Personal engineering & developer web portfolio.",
+                stargazers_count: 0,
+                updated_at: "2026-11-25"
+            },
+            {
+                name: "Social-Media-link-bio-Instagram-",
+                html_url: "https://github.com/Social-Media-link-bio-Instagram-",
+                language: "CSS",
+                description: "Interactive dark-mode link-in-bio page with live GitHub project sync.",
+                stargazers_count: 0,
+                updated_at: "2026-12-01"
+            },
+            {
+                name: "Calculator",
+                html_url: "https://github.com/Calculator",
+                language: "JavaScript",
+                description: "Interactive web calculator application built with JavaScript.",
+                stargazers_count: 0,
+                updated_at: "2026-11-20"
+            },
+            {
+                name: "Registration-Form",
+                html_url: "https://github.com/Registration-Form",
+                language: "JavaScript",
+                description: "Validated user registration form with clean frontend logic.",
+                stargazers_count: 0,
+                updated_at: "2026-11-18"
             }
+        ];
 
-            icon.className = "fas fa-check";
-            toast.classList.add("show");
-            setTimeout(() => {
-                icon.className = "fas fa-link";
-                toast.classList.remove("show");
-            }, 2200);
-        }
+        function renderRepos(repos) {
+            const container = document.getElementById("live-projects");
+            const badge = document.getElementById("repo-badge");
+            badge.textContent = repos.length;
+            container.innerHTML = "";
 
-        function toggleQR() {
-            document.getElementById("qr-modal").classList.toggle("open");
-        }
-    </script>
-</body>
-</html>
+            repos.forEach(repo => {
+                const updatedDate = new Date(repo.updated_at).toLocaleDateString("en-IN", {
